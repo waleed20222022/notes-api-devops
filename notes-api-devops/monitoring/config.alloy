@@ -1,0 +1,23 @@
+// Find the app container
+discovery.docker "app" {
+  host = "unix:///var/run/docker.sock"
+  filter {
+    name   = "name"
+    values = ["notes-app"]
+  }
+}
+
+// Read its logs
+loki.source.docker "app" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.docker.app.targets
+  labels     = { service_name = "notes-api" }
+  forward_to = [loki.write.loki.receiver]
+}
+
+// Send them to Loki
+loki.write "loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
