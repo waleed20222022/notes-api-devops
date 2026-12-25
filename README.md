@@ -108,6 +108,10 @@ Trace of a slow request:
 
 ![Jaeger trace](docs/screenshots/jaeger-trace.png)
 
+Pipeline:
+
+![GitHub Actions pipeline](docs/screenshots/pipeline.png)
+
 ## Problems and lessons learned
 
 The traffic script was very slow at first, because every request to `localhost` took 2 seconds on Windows. Using `127.0.0.1` fixed it. Also, every error was logged twice, once by the app and once by Flask. Turning off the Flask logger fixed that. The lesson is to check the numbers in the tools, not only that the tools are running.
