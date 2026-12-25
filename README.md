@@ -1,6 +1,6 @@
 # Notes API
 
-**Student:** Waleed Saleh
+**Student:** Waleed Saleh 
 
 A small notes application made with Python and Flask.
 
@@ -110,7 +110,7 @@ Trace of a slow request:
 
 Pipeline:
 
-![GitHub Actions pipeline](docs/screenshots/pipeline.png)
+![GitHub Actions pipeline](docs/screenshots/pipeline.jpeg)
 
 ## Problems and lessons learned
 
